@@ -1,0 +1,371 @@
+/* ============================================================
+   login.css — MediCore Clinic Management Login Page Styles
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ---------- CSS Variables ---------- */
+/*header css*/
+:root {
+    --teal-deep:    #0a3d3a;
+    --teal-mid:     #0e5c57;
+    --teal-accent:  #1a8a82;
+    --teal-light:   #c6e9e7;
+    --gold:         #c8a96e;
+    --gold-light:   #f0ddb0;
+    --off-white:    #f7f5f0;
+    --text-dark:    #1a2e2d;
+    --text-mid:     #4a6563;
+    --error:        #c0392b;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------- Body ---------- */
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--off-white);
+    font-family: 'DM Sans', sans-serif;
+    overflow: hidden;
+}
+
+/* Decorative background gradient */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 80% 60% at 10% 20%, rgba(10,61,58,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 90% 80%, rgba(26,138,130,0.07) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+/* Geometric decorative circle */
+body::after {
+    content: '';
+    position: fixed;
+    top: -100px;
+    right: -100px;
+    width: 500px;
+    height: 500px;
+    border: 1.5px solid rgba(10,61,58,0.07);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* ---------- Page Wrapper ---------- */
+.page-wrapper {
+    display: flex;
+    width: 860px;
+    max-width: 96vw;
+    min-height: 520px;
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow:
+        0 2px 4px rgba(0,0,0,0.04),
+        0 8px 32px rgba(10,61,58,0.13),
+        0 40px 80px rgba(10,61,58,0.08);
+    animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Brand Panel (Left) ---------- */
+.brand-panel {
+    flex: 1;
+    background: var(--teal-deep);
+    padding: 52px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.brand-panel::before {
+    content: '';
+    position: absolute;
+    bottom: -80px;
+    left: -80px;
+    width: 320px;
+    height: 320px;
+    border: 1px solid rgba(200,169,110,0.15);
+    border-radius: 50%;
+}
+
+.brand-panel::after {
+    content: '';
+    position: absolute;
+    top: 40px;
+    right: -60px;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(200,169,110,0.10);
+    border-radius: 50%;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    animation: fadeUp 0.7s 0.1s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.logo-mark {
+    width: 42px;
+    height: 42px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-mark svg {
+    width: 22px;
+    height: 22px;
+}
+
+.brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.brand-tagline {
+    font-size: 0.68rem;
+    color: rgba(200,169,110,0.6);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+.brand-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem;
+    font-weight: 300;
+    color: #fff;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    animation: fadeUp 0.7s 0.2s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.brand-headline em {
+    font-style: italic;
+    color: var(--gold);
+}
+
+.brand-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    animation: fadeUp 0.7s 0.3s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.brand-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    color: rgba(198,233,231,0.75);
+    letter-spacing: 0.02em;
+}
+
+.feat-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+}
+
+/* ---------- Form Panel (Right) ---------- */
+.form-panel {
+    width: 380px;
+    flex-shrink: 0;
+    background: #fff;
+    padding: 52px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-header {
+    margin-bottom: 36px;
+    animation: fadeUp 0.7s 0.15s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.form-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+}
+
+.form-header p {
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: var(--text-mid);
+    letter-spacing: 0.03em;
+}
+
+.divider {
+    width: 36px;
+    height: 2px;
+    background: var(--gold);
+    margin: 10px 0 0;
+}
+
+/* ---------- Form Fields ---------- */
+.field {
+    margin-bottom: 22px;
+    animation: fadeUp 0.7s 0.25s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.field:nth-child(2) {
+    animation-delay: 0.32s;
+}
+
+.field label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    margin-bottom: 8px;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input-wrap svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    color: var(--teal-accent);
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    pointer-events: none;
+}
+
+.field input {
+    width: 100%;
+    padding: 12px 14px 12px 40px;
+    border: 1.5px solid #e0e8e8;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: var(--text-dark);
+    background: var(--off-white);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.field input:focus {
+    border-color: var(--teal-accent);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(26,138,130,0.09);
+}
+
+.input-wrap:focus-within svg {
+    opacity: 1;
+}
+
+/* ---------- Forgot Password ---------- */
+.forgot {
+    display: block;
+    text-align: right;
+    font-size: 0.72rem;
+    color: var(--teal-accent);
+    text-decoration: none;
+    margin-top: -14px;
+    margin-bottom: 26px;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+    animation: fadeUp 0.7s 0.35s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.forgot:hover {
+    color: var(--teal-deep);
+}
+
+/* ---------- Submit Button ---------- */
+.btn-login {
+    width: 100%;
+    padding: 13px;
+    background: var(--teal-deep);
+    color: #fff;
+    border: none;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.15s, box-shadow 0.25s;
+    animation: fadeUp 0.7s 0.4s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.btn-login:hover {
+    background: var(--teal-mid);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(10,61,58,0.2);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* ---------- Error Message ---------- */
+.error-msg {
+    margin-top: 16px;
+    padding: 10px 14px;
+    background: rgba(192,57,43,0.07);
+    border-left: 3px solid var(--error);
+    border-radius: 2px;
+    font-size: 0.78rem;
+    color: var(--error);
+    animation: fadeUp 0.4s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+/* ---------- Form Footer ---------- */
+.form-footer {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 0.7rem;
+    color: rgba(74,101,99,0.5);
+    letter-spacing: 0.04em;
+    animation: fadeUp 0.7s 0.5s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+    .brand-panel { display: none; }
+    .form-panel  { width: 100%; padding: 44px 28px; }
+}
+

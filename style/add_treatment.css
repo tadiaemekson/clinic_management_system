@@ -1,0 +1,361 @@
+/* ============================================================
+   add_treatment.css — PUP Dental · Add Treatment
+   Color scheme: Teal + Gold (matches system palette)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ---------- Variables ---------- */
+:root {
+    --teal-deep:    #0a3d3a;
+    --teal-mid:     #0e5c57;
+    --teal-accent:  #1a8a82;
+    --teal-light:   #c6e9e7;
+    --gold:         #c8a96e;
+    --gold-light:   #f0ddb0;
+    --off-white:    #f7f5f0;
+    --text-dark:    #1a2e2d;
+    --text-mid:     #4a6563;
+    --error:        #c0392b;
+
+    --white:        #ffffff;
+    --surface:      #eef5f5;
+    --border:       #c2d9d7;
+    --border-soft:  #d8eceb;
+    --shadow-sm:    0 1px 4px rgba(10,61,58,0.07), 0 4px 14px rgba(10,61,58,0.05);
+    --shadow-md:    0 2px 10px rgba(10,61,58,0.10), 0 14px 36px rgba(10,61,58,0.07);
+    --radius:       6px;
+    --radius-lg:    12px;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+/* ---------- Body ---------- */
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--off-white);
+    color: var(--text-dark);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 70% 50% at 5% 10%, rgba(10,61,58,0.06) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 70% at 95% 90%, rgba(200,169,110,0.05) 0%, transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ---------- Sticky Header ---------- */
+.site-header {
+    background: var(--teal-deep);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 16px rgba(10,61,58,0.35);
+    padding: 0 28px;
+}
+
+.header-inner {
+    max-width: 1060px; margin: 0 auto;
+    display: flex; align-items: center;
+    justify-content: space-between; height: 62px; gap: 16px;
+}
+
+.header-brand { display: flex; align-items: center; gap: 11px; }
+
+.header-logo {
+    width: 34px; height: 34px;
+    background: var(--gold); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+
+.header-logo svg { width: 18px; height: 18px; color: var(--teal-deep); }
+
+.header-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 500;
+    color: var(--gold-light); letter-spacing: 0.04em;
+}
+
+.header-subtitle {
+    font-size: 0.62rem;
+    color: rgba(240,221,176,0.5);
+    letter-spacing: 0.12em; text-transform: uppercase; margin-top: 1px;
+}
+
+.header-back {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 16px; border-radius: var(--radius);
+    font-size: 0.76rem; font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none;
+    color: rgba(240,221,176,0.7);
+    border: 1px solid rgba(240,221,176,0.18);
+    transition: all 0.2s; background: transparent;
+    font-family: 'DM Sans', sans-serif; cursor: pointer;
+}
+
+.header-back:hover {
+    background: rgba(255,255,255,0.08);
+    color: var(--gold-light);
+    border-color: rgba(240,221,176,0.35);
+}
+
+/* ---------- Page Wrapper ---------- */
+.page-wrapper {
+    position: relative; z-index: 1;
+    max-width: 1060px; margin: 0 auto;
+    padding: 0 28px 60px;
+}
+
+/* ---------- Page Title Bar ---------- */
+.page-title-bar {
+    padding: 32px 0 22px;
+    border-bottom: 1px solid var(--border-soft);
+    margin-bottom: 28px;
+    animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.page-title-bar h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.85rem; font-weight: 500;
+    color: var(--teal-deep); letter-spacing: -0.01em;
+}
+
+.page-title-bar .subtitle { margin-top: 4px; font-size: 0.8rem; color: var(--text-mid); }
+
+.title-accent {
+    display: inline-block; width: 38px; height: 3px;
+    background: var(--gold); border-radius: 2px; margin-top: 10px;
+}
+
+/* ---------- Error Message ---------- */
+.error-msg {
+    padding: 11px 16px;
+    background: rgba(192,57,43,0.07);
+    border-left: 3px solid var(--error);
+    border-radius: var(--radius);
+    font-size: 0.82rem; color: var(--error);
+    margin-bottom: 18px;
+    animation: fadeUp 0.3s ease both;
+}
+
+/* ---------- Cards ---------- */
+.card {
+    background: var(--white);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 22px; overflow: hidden;
+    animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.card:nth-child(2) { animation-delay: 0.07s; }
+.card:nth-child(3) { animation-delay: 0.13s; }
+.card:nth-child(4) { animation-delay: 0.18s; }
+
+.card-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 15px 22px;
+    border-bottom: 1px solid var(--border-soft);
+    background: linear-gradient(135deg, rgba(10,61,58,0.03) 0%, rgba(200,169,110,0.02) 100%);
+}
+
+.card-icon {
+    width: 30px; height: 30px; border-radius: var(--radius);
+    background: var(--teal-deep);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+
+.card-icon svg { width: 15px; height: 15px; color: #fff; }
+.card-icon.gold   { background: var(--gold); }
+.card-icon.accent { background: var(--teal-accent); }
+
+.card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 500; color: var(--teal-deep);
+}
+
+.card-body { padding: 22px; }
+
+/* ---------- Form Grid ---------- */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 22px;
+}
+
+.field-group { display: flex; flex-direction: column; gap: 5px; }
+
+.field-group label {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.11em; text-transform: uppercase;
+    color: var(--text-mid);
+}
+
+.field-group input[type="text"],
+.field-group input[type="date"] {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.86rem; color: var(--text-dark);
+    background: var(--off-white); outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    appearance: none;
+}
+
+.field-group input[readonly] {
+    background: var(--surface);
+    color: var(--text-mid);
+    cursor: default;
+    border-style: dashed;
+}
+
+.select-wrap { position: relative; }
+.select-wrap select {
+    width: 100%;
+    padding: 10px 34px 10px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.86rem; color: var(--text-dark);
+    background: var(--off-white); outline: none;
+    appearance: none; cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.select-wrap select:focus {
+    border-color: var(--teal-accent);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(26,138,130,0.10);
+}
+
+.select-wrap::after {
+    content: '';
+    position: absolute; right: 13px; top: 50%; transform: translateY(-50%);
+    width: 0; height: 0;
+    border-left: 5px solid transparent; border-right: 5px solid transparent;
+    border-top: 5px solid var(--teal-accent);
+    pointer-events: none;
+}
+
+/* ---------- Dental Chart ---------- */
+.chart-section { padding: 22px; }
+.dental-chart-wrap { overflow-x: auto; padding-bottom: 8px; }
+
+.row {
+    display: flex; justify-content: center;
+    margin-bottom: 20px; flex-wrap: wrap; gap: 4px;
+}
+
+.tooth {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 4px;
+    padding: 8px 6px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    transition: background 0.15s, border-color 0.15s;
+    min-width: 72px;
+}
+
+.tooth:hover {
+    background: var(--teal-light);
+    border-color: var(--teal-accent);
+}
+
+.tooth img {
+    width: 38px; height: 38px;
+    object-fit: contain;
+    filter: drop-shadow(0 1px 2px rgba(10,61,58,0.12));
+}
+
+.tooth label {
+    font-size: 0.72rem; font-weight: 700;
+    color: var(--teal-deep); letter-spacing: 0.04em;
+}
+
+.tooth select {
+    width: 100%;
+    padding: 4px 6px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.68rem; color: var(--text-dark);
+    background: var(--white);
+    outline: none; appearance: none; cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.tooth select:focus {
+    border-color: var(--teal-accent);
+    box-shadow: 0 0 0 2px rgba(26,138,130,0.12);
+}
+
+.chart-divider {
+    width: 2px; border-radius: 2px;
+    background: var(--gold); opacity: 0.5;
+    margin: 0 10px; align-self: stretch; flex-shrink: 0;
+}
+
+/* ---------- Remarks Box ---------- */
+.remarks-box {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-left: 3px solid var(--teal-accent);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-size: 0.85rem; color: var(--text-dark);
+    line-height: 1.7; min-height: 52px;
+}
+
+.remarks-empty { color: var(--text-mid); font-style: italic; }
+
+/* ---------- Form Actions ---------- */
+.form-actions {
+    display: flex; gap: 10px; align-items: center;
+    padding-top: 6px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 10px 22px; border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.09em; text-transform: uppercase;
+    border: none; cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s; white-space: nowrap;
+}
+
+.btn-primary { background: var(--teal-deep); color: #fff; }
+.btn-primary:hover { background: var(--teal-mid); transform: translateY(-1px); box-shadow: 0 5px 18px rgba(10,61,58,0.22); }
+
+.btn-outline { background: transparent; color: var(--text-mid); border: 1.5px solid var(--border); }
+.btn-outline:hover { border-color: var(--teal-accent); color: var(--teal-accent); }
+
+.btn:active { transform: translateY(0) !important; box-shadow: none !important; }
+
+/* ---------- Animations ---------- */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 680px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .header-subtitle { display: none; }
+    .page-wrapper { padding: 0 14px 40px; }
+    .card-body, .chart-section { padding: 16px; }
+    .tooth { min-width: 60px; }
+}
